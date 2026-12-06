@@ -6,6 +6,26 @@ PressStock is a working prototype built for **NESFIC 2026 · Stream 1 · Problem
 
 > Prototype disclaimer: this is an independent NESFIC submission, not an official production system of the Government of Assam. All demo data is fictional and for evaluation only.
 
+## 🏆 Winning application — NESFIC 2026
+
+PressStock was selected as **one of three winners** for challenge **NESFIC-D-39: Digital Inventory & Movement Tracking for Government Press and Stationery**. Application ID: **NESFIC-S1-14247443**.
+
+**Proof of winning:** [official NESFIC 2026 results](https://startup.assam.gov.in/nesfic26/result) → search `d-39`.
+
+<a href="https://startup.assam.gov.in/nesfic26/result"><img src="proof/screens/18-results-d39.png" alt="Official results showing NESFIC-D-39 winners" width="720"></a>
+
+### Prototype screenshots
+
+| Dashboard | Items & stock | Receipt entry |
+| :---: | :---: | :---: |
+| ![Dashboard](proof/screens/02-dashboard.png) | ![Items](proof/screens/03-items.png) | ![Receipt entry](proof/screens/11-receipt-entry.png) |
+
+| Indents | Partial approval | Stock ledger |
+| :---: | :---: | :---: |
+| ![Indents](proof/screens/05-indents.png) | ![Approval](proof/screens/13-approve-quantities.png) | ![Ledger](proof/screens/07-ledger.png) |
+
+More screenshots are in [`proof/screens/`](proof/screens/) and in the [public landing page](https://fiden934.github.io/pressstock/).
+
 ---
 
 ## Why this fits NESFIC-D-39
