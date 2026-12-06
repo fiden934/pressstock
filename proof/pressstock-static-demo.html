@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PressStock · Static Demo</title>
+<style>
+:root{
+  --brand:#123a35; --brand2:#0d2f2b; --accent:#d66a31; --paper:#f9f7f1;
+  --ink:#1c2624; --muted:#67736f; --line:#d9dfdb; --soft:#eaf1ec; --white:#fff;
+  --warn:#b26a1b; --danger:#a33b3b; --ok:#1f6f54;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;background:var(--paper);color:var(--ink);font-size:14px}
+.hidden{display:none!important}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid #9fc4b9;border-color:var(--brand)}
+
+/* login */
+.login-wrap{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;background:#fff}
+.login-hero{background:var(--brand);color:#fff;padding:64px 56px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.login-hero .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#bcd5cd}
+.login-hero h1{font-size:44px;line-height:1.08;font-weight:700;max-width:520px}
+.login-hero p{color:#cfe0da;max-width:480px;line-height:1.6}
+.login-hero .features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.login-hero .feature{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);padding:12px;border-radius:10px;font-size:12px}
+.login-panel{display:flex;align-items:center;justify-content:center;padding:40px}
+.login-card{width:100%;max-width:390px}
+.login-card h2{font-size:26px;margin-bottom:6px}
+.login-card .sub{color:var(--muted);margin-bottom:22px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:12px;font-weight:600}
+.login-card input[type=email],.login-card input[type=password]{width:100%}
+.btn{border:0;border-radius:8px;padding:10px 16px;background:var(--brand);color:#fff;font-weight:600}
+.btn:hover{background:#0e302b}
+.btn.acc{background:var(--accent)} .btn.acc:hover{background:#bd5a26}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.sm{padding:6px 10px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.demo-title{font-size:12px;font-weight:700;margin:20px 0 8px;color:var(--muted)}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.role-card{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px;text-align:left}
+.role-card:hover{border-color:var(--brand);background:var(--soft)}
+.role-card b{display:block;font-size:12px}
+.role-card span{font-size:10px;color:var(--muted)}
+.static-note{font-size:11px;color:var(--muted);margin-top:16px;line-height:1.5}
+
+/* app shell */
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.sidebar{background:var(--brand2);color:#d9e8e2;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 18px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:12px}
+.brand .logo{width:32px;height:32px;border-radius:8px;background:var(--accent);display:grid;place-items:center;color:#fff;font-weight:800}
+.brand b{color:#fff;font-size:15px;display:block}
+.brand small{font-size:9px;color:#9fbdb4;display:block;line-height:1.3}
+.nav-label{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#779b91;padding:12px 10px 4px}
+.nav-item{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:#c8ddd6;padding:9px 10px;border-radius:7px;text-align:left;font-size:12.5px}
+.nav-item:hover{background:rgba(255,255,255,.07)}
+.nav-item.active{background:var(--brand);color:#fff;font-weight:600}
+.nav-item .ic{width:16px;text-align:center;opacity:.85}
+.side-foot{margin-top:auto;font-size:10px;color:#7f9f96;padding:10px;border-top:1px solid rgba(255,255,255,.1)}
+.main{min-width:0}
+.topbar{height:58px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px}
+.topbar .crumb{font-size:11px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;font-weight:600}
+.topbar .right{display:flex;align-items:center;gap:12px}
+.topbar select{max-width:170px;font-size:12px;padding:6px 8px}
+.userchip{display:flex;align-items:center;gap:8px;font-size:12px}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:11px}
+.content{padding:26px;max-width:1280px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.page-head h1{font-size:26px;line-height:1.2}
+.page-head p{color:var(--muted);font-size:12.5px;margin-top:5px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:16px}
+.kpi .label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.kpi .value{font-size:24px;font-weight:700;margin-top:8px}
+.kpi .foot{font-size:11px;color:var(--muted);margin-top:3px}
+.alert{background:#fff6e6;border:1px solid #f0cf9e;border-radius:9px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:12.5px}
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-bottom:16px}
+.card h3{font-size:13px;margin-bottom:2px}
+.card .hint{font-size:10.5px;color:var(--muted);margin-bottom:12px}
+.chart{height:170px;display:flex;align-items:flex-end;gap:14px;padding:8px 12px 0;border-bottom:1px solid var(--line)}
+.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%}
+.chart .bar{width:60%;background:var(--brand);border-radius:4px 4px 0 0}
+.chart .bar.alt{background:var(--accent)}
+.chart .m{font-size:9px;color:var(--muted)}
+.watch{width:100%;border-collapse:collapse;font-size:12px}
+.watch td,.watch th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
+.watch th{font-size:9px;text-transform:uppercase;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#fafbf9}
+tr:hover td{background:#fcfdfc}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:700}
+.pill.pending{background:#fff1d6;color:#915d12}
+.pill.approved{background:#e3f3ec;color:#176b4f}
+.pill.issued{background:#e6edfa;color:#244f9b}
+.pill.rejected{background:#fbe6e6;color:#a33b3b}
+.pill.transit{background:#efe7fa;color:#65409c}
+.pill.received{background:#e3f3ec;color:#176b4f}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar input{max-width:260px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 12px;font-size:11.5px}
+.tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.note{font-size:11px;color:var(--muted);background:var(--soft);border-left:3px solid var(--accent);padding:10px 12px;border-radius:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.formrow .field{margin:0}
+.modal{position:fixed;inset:0;background:rgba(12,28,25,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal-box{background:#fff;border-radius:12px;width:min(620px,100%);max-height:88vh;overflow:auto;padding:22px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.modal-head h3{font-size:18px}
+.close{border:0;background:transparent;font-size:22px;line-height:1;color:var(--muted)}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.toast{position:fixed;right:22px;bottom:22px;background:var(--brand);color:#fff;padding:12px 16px;border-radius:9px;font-size:12.5px;z-index:80;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.muted{color:var(--muted)}
+.stage{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px;margin-bottom:8px;font-size:12px}
+.stage b{color:var(--brand)}
+@media(max-width:900px){.login-wrap{grid-template-columns:1fr}.login-hero{display:none}.app{grid-template-columns:1fr}.sidebar{display:none}.kpis{grid-template-columns:1fr 1fr}.two-col,.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div id="login" class="login-wrap">
+  <div class="login-hero">
+    <div class="tag">Government of Assam · Prototype</div>
+    <h1>Every ream accounted for. Every movement traceable.</h1>
+    <p>A digital store and movement register for the Directorate of Printing &amp; Stationery — replacing parallel paper registers with one live item-wise ledger.</p>
+    <div class="features">
+      <div class="feature">Receipts &amp; issues<br>item-wise GRN and issue notes</div>
+      <div class="feature">Store transfers<br>dispatch, receipt and in-transit</div>
+      <div class="feature">Approvals &amp; audit<br>role-based control and history</div>
+      <div class="feature">Live stock<br>balances, alerts and reports</div>
+    </div>
+  </div>
+  <div class="login-panel">
+    <div class="login-card">
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to the static demo. No server, no data is saved.</p>
+      <div class="field"><label>Email address</label><input id="loginEmail" type="email" value="admin@pressstock.local" /></div>
+      <div class="field"><label>Password</label><input id="loginPass" type="password" value="Admin@123" /></div>
+      <button class="btn" style="width:100%" onclick="doLogin()">Sign in to PressStock</button>
+      <div class="demo-title">Demo accounts · click to fill</div>
+      <div class="role-grid" id="roleGrid"></div>
+      <div class="static-note">This is a <b>static, front-end-only demo</b>. Due to ongoing evaluation, the real demo is not public; no backend exists in this one.</div>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">PS</div>
+      <div><b>PressStock</b><small>Directorate of Printing<br>&amp; Stationery, Assam</small></div>
+    </div>
+    <div class="nav-label">Overview</div>
+    <button class="nav-item" data-view="dashboard"><span class="ic">▦</span>Dashboard</button>
+    <div class="nav-label">Inventory</div>
+    <button class="nav-item" data-view="items"><span class="ic">▤</span>Items &amp; stock</button>
+    <button class="nav-item" data-view="receipts"><span class="ic">↓</span>Receipts (GRN)</button>
+    <button class="nav-item" data-view="indents"><span class="ic">⇄</span>Indents &amp; issues</button>
+    <button class="nav-item" data-view="transfers"><span class="ic">↔</span>Store transfers</button>
+    <button class="nav-item" data-view="ledger"><span class="ic">≡</span>Stock ledger</button>
+    <div class="nav-label">Insights</div>
+    <button class="nav-item" data-view="reports"><span class="ic">▥</span>Reports &amp; registers</button>
+    <button class="nav-item" data-view="audit"><span class="ic">◷</span>Audit trail</button>
+    <button class="nav-item" data-view="pilot"><span class="ic">✦</span>Pilot &amp; Impact</button>
+    <div class="side-foot">Static demo · 2026<br>NESFIC-D-39</div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <div class="crumb">Directorate of Printing &amp; Stationery</div>
+      <div class="right">
+        <select id="roleSelect" onchange="switchRole(this.value)" title="Switch demo role">
+          <option value="admin">Administrator</option>
+          <option value="manager">Store Manager</option>
+          <option value="approver">Approving Officer</option>
+          <option value="issuer">Issuing Officer</option>
+          <option value="auditor">Auditor</option>
+        </select>
+        <div class="userchip"><div class="avatar" id="avatar">PS</div><span id="who">Pranab Sharma</span></div>
+      </div>
+    </div>
+    <div id="content" class="content"></div>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="modalTitle">Dialog</h3><button class="close" onclick="closeModal()">×</button></div>
+    <div id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+const ROLES = {
+  admin:{name:"Pranab Sharma", label:"Administrator", email:"admin@pressstock.local", pass:"Admin@123"},
+  manager:{name:"Ritu Das", label:"Store Manager", email:"manager@pressstock.local", pass:"Manager@123"},
+  approver:{name:"A. K. Baruah", label:"Approving Officer", email:"approver@pressstock.local", pass:"Approver@123"},
+  issuer:{name:"M. Hazarika", label:"Issuing Officer", email:"issuer@pressstock.local", pass:"Issuer@123"},
+  auditor:{name:"Deepak Bora", label:"Auditor", email:"auditor@pressstock.local", pass:"Auditor@123"}
+};
+const state = {
+  role:"admin", view:"dashboard", pending:"admin", tab:"All",
+  receipts:[
+    {no:"DPS/GRN/2026/006",supplier:"Jyoti Paper House",challan:"CH/8821",date:"12 Nov 2026",items:4,value:"₹1,24,500"},
+    {no:"DPS/GRN/2026/005",supplier:"Assam Stationery Co.",challan:"CH/8790",date:"03 Nov 2026",items:3,value:"₹86,200"},
+    {no:"DPS/GRN/2026/004",supplier:"Jyoti Paper House",challan:"CH/8744",date:"21 Oct 2026",items:5,value:"₹1,52,000"},
+    {no:"DPS/GRN/2026/003",supplier:"Guwahati Ink Works",challan:"CH/8701",date:"09 Oct 2026",items:2,value:"₹24,800"},
+    {no:"DPS/GRN/2026/002",supplier:"Assam Stationery Co.",challan:"CH/8660",date:"27 Sep 2026",items:3,value:"₹71,300"}
+  ],
+  indents:[
+    {id:"IND-104",dept:"Printing Section",date:"18 Nov 2026",purpose:"Gazette printing",items:"A4 paper, Ink",qty:"120 reams",status:"Pending"},
+    {id:"IND-103",dept:"Finance & Accounts",date:"16 Nov 2026",purpose:"Annual reports",items:"Bond paper",qty:"40 reams",status:"Pending"},
+    {id:"IND-102",dept:"Revenue Department",date:"12 Nov 2026",purpose:"Form supply",items:"Forms, Stitching wire",qty:"80 boxes",status:"Approved"},
+    {id:"IND-101",dept:"Education Department",date:"06 Nov 2026",purpose:"Exam stationery",items:"A4 paper, Pens",qty:"60 reams",status:"Issued"},
+    {id:"IND-100",dept:"Public Relations",date:"01 Nov 2026",purpose:"Poster printing",items:"Art paper",qty:"25 reams",status:"Rejected"}
+  ],
+  transfers:[
+    {id:"TRF-2026-003",from:"Central Store",to:"Press Store",date:"17 Nov 2026",items:3,status:"In transit"},
+    {id:"TRF-2026-002",from:"Central Store",to:"Dhemaji Store",date:"10 Nov 2026",items:2,status:"Received"},
+    {id:"TRF-2026-001",from:"Press Store",to:"Central Store",date:"02 Nov 2026",items:4,status:"Received"}
+  ],
+  ledger:[
+    {date:"18 Nov 2026",item:"A4 Paper 75 GSM",store:"Central",type:"Indent",ref:"IND-104",out:"120",bal:"420"},
+    {date:"17 Nov 2026",item:"Ink Black 1kg",store:"Central",type:"Transfer out",ref:"TRF-003",out:"12",bal:"38"},
+    {date:"12 Nov 2026",item:"A4 Paper 75 GSM",store:"Central",type:"Receipt",ref:"GRN-006",in:"500",bal:"540"},
+    {date:"12 Nov 2026",item:"Bond Paper",store:"Press",type:"Issue",ref:"ISS-088",out:"30",bal:"110"},
+    {date:"10 Nov 2026",item:"Stitching Wire",store:"Dhemaji",type:"Transfer in",ref:"TRF-002",in:"40",bal:"90"},
+    {date:"06 Nov 2026",item:"Art Paper",store:"Press",type:"Issue",ref:"ISS-084",out:"18",bal:"62"},
+    {date:"03 Nov 2026",item:"Ink Black 1kg",store:"Central",type:"Receipt",ref:"GRN-005",in:"50",bal:"50"},
+    {date:"01 Nov 2026",item:"A4 Paper 75 GSM",store:"Central",type:"Adjustment",ref:"ADJ-011",in:"20",bal:"40"}
+  ],
+  audit:[
+    {who:"Pranab Sharma",action:"auth.login",entity:"user",when:"18 Nov 2026, 09:12",ip:"117.209.xxx.xxx"},
+    {who:"Ritu Das",action:"receipt.create",entity:"GRN-006",when:"12 Nov 2026, 15:40",ip:"117.209.xxx.xxx"},
+    {who:"A. K. Baruah",action:"indent.approve",entity:"IND-102",when:"12 Nov 2026, 11:05",ip:"117.209.xxx.xxx"},
+    {who:"M. Hazarika",action:"indent.issue",entity:"ISS-088",when:"12 Nov 2026, 16:22",ip:"117.209.xxx.xxx"},
+    {who:"Ritu Das",action:"transfer.dispatch",entity:"TRF-003",when:"17 Nov 2026, 10:30",ip:"117.209.xxx.xxx"},
+    {who:"Pranab Sharma",action:"stock.adjust",entity:"ADJ-011",when:"01 Nov 2026, 13:15",ip:"127.0.0.1"}
+  ]
+};
+const ITEMS = [
+  ["A4 Paper 75 GSM","PAP-001","Paper","Ream",160,420,"₹2,150","ok"],
+  ["Ink Black 1kg","INK-004","Ink","Kg",12,50,"₹480","low"],
+  ["Bond Paper","PAP-009","Paper","Ream",75,110,"₹1,980","ok"],
+  ["Stitching Wire","STA-012","Stationery","Box",80,90,"₹320","ok"],
+  ["Art Paper 130 GSM","PAP-014","Paper","Ream",100,62,"₹2,600","low"],
+  ["Gazette Forms","FRM-003","Forms","Piece",500,320,"₹18","low"],
+  ["Blankets","PRT-021","Press item","Piece",8,5,"₹4,200","low"],
+  ["Plates","PRT-018","Press item","Piece",20,14,"₹3,100","low"]
+];
+const NAV = ["dashboard","items","receipts","indents","transfers","ledger","reports","audit","pilot"];
+
+function buildRoleCards(){
+  document.getElementById("roleGrid").innerHTML = Object.keys(ROLES).map(k=>{
+    const r=ROLES[k];
+    return '<button class="role-card" onclick="pickRole(\''+k+'\')"><b>'+r.label+'</b><span>'+r.email+' · '+r.pass+'</span></button>';
+  }).join("");
+}
+function pickRole(k){
+  state.pending=k;
+  document.getElementById("loginEmail").value=ROLES[k].email;
+  document.getElementById("loginPass").value=ROLES[k].pass;
+}
+function doLogin(){
+  const k=state.pending||"admin";
+  state.role=k;
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  document.getElementById("roleSelect").value=k;
+  document.getElementById("who").textContent=ROLES[k].name;
+  document.getElementById("avatar").textContent=ROLES[k].label.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase();
+  state.view="dashboard"; render();
+  toast("Signed in as "+ROLES[k].label);
+}
+function switchRole(k){ state.role=k; document.getElementById("who").textContent=ROLES[k].name; document.getElementById("avatar").textContent=ROLES[k].label.split(" ").map(x=>x[0]).join("").slice(0,2).toUpperCase(); render(); toast("Now viewing as "+ROLES[k].label); }
+function can(...roles){ return roles.includes(state.role); }
+function toast(msg){
+  const t=document.getElementById("toast"); t.textContent=msg; t.classList.remove("hidden");
+  clearTimeout(window.__tt); window.__tt=setTimeout(()=>t.classList.add("hidden"),2600);
+}
+function openModal(title, body, foot){ document.getElementById("modalTitle").textContent=title; document.getElementById("modalBody").innerHTML=body; document.getElementById("modalFoot").innerHTML=foot||'<button class="btn ghost" onclick="closeModal()">Close</button>'; document.getElementById("modal").classList.remove("hidden"); }
+function closeModal(){ document.getElementById("modal").classList.add("hidden"); }
+
+function render(){
+  document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===state.view));
+  const v=state.view;
+  document.getElementById("content").innerHTML =
+    v==="dashboard"?dash():v==="items"?items():v==="receipts"?receipts():v==="indents"?indents():
+    v==="transfers"?transfers():v==="ledger"?ledger():v==="reports"?reports():v==="audit"?audit():pilot();
+}
+
+function head(title,sub,action){ return '<div class="page-head"><div><h1>'+title+'</h1><p>'+sub+'</p></div>'+(action||"")+'</div>'; }
+function dash(){
+  const greet = state.role==="manager"?"Ritu":state.role==="approver"?"A. K. Baruah":state.role==="issuer"?"M. Hazarika":state.role==="auditor"?"Deepak":"Pranab";
+  const action = can("admin","manager")?'<button class="btn acc" onclick="openReceipt()">Record receipt</button> <button class="btn ghost" onclick="go(\'indents\')">Raise indent</button>':'';
+  return head("Good evening, "+greet,"Live position of stores, stock movements, approvals and low-stock items.",action)+
+  '<div class="kpis">'+
+    kpi("Stock value","₹7,35,075","Across 3 active stores")+kpi("Items tracked","20","Active master records")+
+    kpi("Low stock","7","At or below reorder level")+kpi("Pending approvals","3","Indents awaiting decision")+
+  '</div>'+
+  '<div class="alert"><span>7 items at or below the reorder level — review suggested reorder quantities before stock runs out.</span><button class="btn sm ghost" onclick="go(\'items\')">Review stock →</button></div>'+
+  '<div class="two-col"><div class="card"><h3>Stock movement — last 6 months</h3><div class="hint">Quantities received and issued through the ledger</div>'+chart()+'</div>'+
+  '<div class="card"><h3>Low-stock watchlist</h3><div class="hint">Consumption-based reorder suggestions</div><table class="watch"><tr><th>Item</th><th>Stock / reorder</th><th>Suggested</th></tr>'+
+  ITEMS.filter(x=>x[7]==="low").map(x=>'<tr><td>'+x[0]+'</td><td>'+x[6]+' / '+x[4]+'</td><td>'+Math.round(x[4]*1.5)+'</td></tr>').join("")+'</table></div></div>'+
+  '<div class="card"><h3>Recent movements</h3><div class="hint">Latest entries in the append-only stock ledger</div><table><tr><th>Date</th><th>Item</th><th>Type</th><th>Reference</th><th>Qty</th></tr>'+
+  state.ledger.slice(0,5).map(l=>'<tr><td>'+l.date+'</td><td>'+l.item+'</td><td>'+l.type+'</td><td>'+l.ref+'</td><td>'+(l["in"]||l.out)+'</td></tr>').join("")+'</table></div>';
+}
+function kpi(l,v,f){ return '<div class="card kpi"><div class="label">'+l+'</div><div class="value">'+v+'</div><div class="foot">'+f+'</div></div>'; }
+function chart(){
+  const v=[120,540,280,410,190,330]; const m=["Jan","Feb","Mar","Apr","May","Jun"];
+  return '<div class="chart">'+v.map((x,i)=>'<div class="col"><div class="bar'+(i%2?' alt':'')+'" style="height:'+(x/6)+'px"></div><div class="m">'+m[i]+'</div></div>').join("")+'</div>';
+}
+function items(){
+  return head("Items & stock","Item master with per-store balances, reorder levels and unit prices.",can("admin")?'<button class="btn" onclick="toast(\'Demo: new item form would open\')">Add item</button>':'')+
+  '<div class="card"><div class="toolbar"><input placeholder="Search items..." oninput="filterItems(this.value)"><button class="btn ghost sm" onclick="toast(\'QR label preview is available in the live app\')">QR labels</button></div>'+
+  '<table id="itemTable"><tr><th>Code</th><th>Item</th><th>Category</th><th>Unit</th><th>Reorder</th><th>Unit price</th><th>Total stock</th><th>Status</th></tr>'+
+  ITEMS.map(x=>'<tr><td>'+x[1]+'</td><td><b>'+x[0]+'</b></td><td>'+x[2]+'</td><td>'+x[3]+'</td><td>'+x[4]+'</td><td>'+x[6]+'</td><td>'+x[5]+'</td><td><span class="pill '+(x[7]==="low"?"rejected":"approved")+'">'+(x[7]==="low"?"Low":"OK")+'</span></td></tr>').join("")+'</table></div>';
+}
+function filterItems(q){ document.querySelectorAll("#itemTable tr").forEach((r,i)=>{ if(!i)return; r.style.display=r.innerText.toLowerCase().includes(q.toLowerCase())?"":"none"; }); }
+function receipts(){
+  return head("Receipts (GRN)","Supplier challan, item-wise quantity and rate; posting updates stock and ledger.",can("admin","manager")?'<button class="btn acc" onclick="openReceipt()">Record receipt</button>':'')+
+  '<div class="card"><table><tr><th>GRN number</th><th>Supplier</th><th>Challan</th><th>Date</th><th>Items</th><th>Value</th></tr>'+
+  state.receipts.map(r=>'<tr><td><b>'+r.no+'</b></td><td>'+r.supplier+'</td><td>'+r.challan+'</td><td>'+r.date+'</td><td>'+r.items+'</td><td>'+r.value+'</td></tr>').join("")+'</table></div>';
+}
+function openReceipt(){
+  openModal("Record receipt (GRN)",
+    '<div class="formrow"><div class="field"><label>Store</label><select><option>Central Store</option><option>Press Store</option><option>Dhemaji Store</option></select></div><div class="field"><label>Supplier</label><input value="Jyoti Paper House"></div></div>'+
+    '<div class="formrow"><div class="field"><label>Challan no.</label><input value="CH/2026/007"></div><div class="field"><label>Date</label><input type="date" value="2026-11-20"></div></div>'+
+    '<table><tr><th>Item</th><th>Qty</th><th>Rate</th></tr><tr><td>A4 Paper 75 GSM</td><td><input value="100" style="width:80px"></td><td><input value="2150" style="width:90px"></td></tr><tr><td>Ink Black 1kg</td><td><input value="20" style="width:80px"></td><td><input value="480" style="width:90px"></td></tr></table><p class="muted" style="margin-top:10px">Total value: ₹2,24,600</p>',
+    '<button class="btn ghost" onclick="closeModal()">Cancel</button><button class="btn acc" onclick="postReceipt()">Post receipt</button>');
+}
+function postReceipt(){
+  state.receipts.unshift({no:"DPS/GRN/2026/007",supplier:"Jyoti Paper House",challan:"CH/2026/007",date:"20 Nov 2026",items:2,value:"₹2,24,600"});
+  state.ledger.unshift({date:"20 Nov 2026",item:"A4 Paper 75 GSM",store:"Central",type:"Receipt",ref:"GRN-007","in":"100",bal:"520"});
+  closeModal(); render(); toast("Receipt posted — balances and ledger updated");
+}
+function indents(){
+  const tabs=["All","Pending","Approved","Issued","Rejected"];
+  const rows=state.indents.filter(x=>state.tab==="All"||x.status===state.tab);
+  return head("Indents & issues","Department demand → approval → issue, with availability checks.",can("admin","manager")?'<button class="btn" onclick="toast(\'Demo: new indent form would open\')">Raise indent</button>':'')+
+  '<div class="card"><div class="tabs">'+tabs.map(t=>'<button class="tab '+(state.tab===t?"active":"")+'" onclick="setTab(\''+t+'\')">'+t+'</button>').join("")+'</div>'+
+  '<table><tr><th>Indent</th><th>Department</th><th>Date</th><th>Purpose</th><th>Items / qty</th><th>Status</th><th></th></tr>'+
+  rows.map(x=>'<tr><td><b>'+x.id+'</b></td><td>'+x.dept+'</td><td>'+x.date+'</td><td>'+x.purpose+'</td><td>'+x.items+' · '+x.qty+'</td><td><span class="pill '+pillClass(x.status)+'">'+x.status+'</span></td><td><button class="btn sm ghost" onclick="viewIndent(\''+x.id+'\')">View</button></td></tr>').join("")+'</table></div>';
+}
+function pillClass(s){ return s==="Pending"?"pending":s==="Approved"?"approved":s==="Issued"?"issued":"rejected"; }
+function setTab(t){ state.tab=t; render(); }
+function viewIndent(id){
+  const x=state.indents.find(i=>i.id===id);
+  const approve = can("admin","approver")&&x.status==="Pending"?'<button class="btn" onclick="approveIndent(\''+id+'\')">Approve</button> <button class="btn ghost" onclick="partialApprove(\''+id+'\')">Approve in part</button> <button class="btn ghost" onclick="rejectIndent(\''+id+'\')">Reject</button>':'';
+  const issue = can("admin","issuer")&&x.status==="Approved"?'<button class="btn" onclick="issueIndent(\''+id+'\')">Issue stock</button>':'';
+  openModal("Indent "+x.id,
+    '<p><b>'+x.dept+'</b> · '+x.date+' · '+x.purpose+'</p><p class="muted">Requested: '+x.items+' — '+x.qty+'</p>'+
+    '<table><tr><th>Item</th><th>Requested</th><th>Available</th><th>Approved</th></tr><tr><td>A4 Paper 75 GSM</td><td>120 reams</td><td>420 reams</td><td>'+(x.status==="Pending"?"—":x.status==="Partially approved"?"80 reams":"120 reams")+'</td></tr></table>'+
+    (state.role==="manager"&&x.status==="Pending"?'<p class="note">A Store Manager cannot approve their own indent. Ask an Approving Officer.</p>':''),
+    approve+issue+'<button class="btn ghost" onclick="closeModal()">Close</button>');
+}
+function approveIndent(id){ const x=state.indents.find(i=>i.id===id); x.status="Approved"; state.audit.unshift({who:ROLES[state.role].name,action:"indent.approve",entity:id,when:"Now",ip:"static-demo"}); closeModal(); render(); toast("Indent approved"); }
+function partialApprove(id){ const x=state.indents.find(i=>i.id===id); x.status="Partially approved"; x.qty="80 reams"; closeModal(); render(); toast("80 of 120 reams approved"); }
+function rejectIndent(id){ const x=state.indents.find(i=>i.id===id); x.status="Rejected"; closeModal(); render(); toast("Indent rejected with reason recorded"); }
+function issueIndent(id){ const x=state.indents.find(i=>i.id===id); x.status="Issued"; state.ledger.unshift({date:"20 Nov 2026",item:"A4 Paper 75 GSM",store:"Central",type:"Issue",ref:"ISS-089",out:"120",bal:"300"}); closeModal(); render(); toast("Issue note created and ledger updated"); }
+function transfers(){
+  return head("Store transfers","Dispatch debits the source; receipt credits the destination. Stock in transit stays visible.",can("admin","manager")?'<button class="btn" onclick="toast(\'Demo: new transfer form would open\')">New transfer</button>':'')+
+  '<div class="card"><table><tr><th>Transfer</th><th>From</th><th>To</th><th>Date</th><th>Items</th><th>Status</th><th></th></tr>'+
+  state.transfers.map(x=>'<tr><td><b>'+x.id+'</b></td><td>'+x.from+'</td><td>'+x.to+'</td><td>'+x.date+'</td><td>'+x.items+'</td><td><span class="pill '+(x.status==="Received"?"received":"transit")+'">'+x.status+'</span></td><td>'+
+    (can("admin","issuer")&&x.status==="In transit"?'<button class="btn sm" onclick="receiveTransfer(\''+x.id+'\')">Receive</button>':'—')+'</td></tr>').join("")+'</table></div>';
+}
+function receiveTransfer(id){ const x=state.transfers.find(t=>t.id===id); x.status="Received"; state.ledger.unshift({date:"20 Nov 2026",item:"Ink Black 1kg",store:"Press",type:"Transfer in",ref:id,"in":"12",bal:"50"}); render(); toast("Transfer received — destination credited"); }
+function ledger(){
+  return head("Stock ledger","Append-only record of every stock movement. Balances are derived from it.")+
+  '<div class="card"><div class="toolbar"><input placeholder="Filter by item..." oninput="filterLedger(this.value)"><button class="btn ghost sm" onclick="toast(\'CSV export (demo)\')">Export CSV</button></div>'+
+  '<table id="ledgerTable"><tr><th>Date</th><th>Item</th><th>Store</th><th>Type</th><th>Reference</th><th>In</th><th>Out</th><th>Balance</th></tr>'+
+  state.ledger.map(l=>'<tr><td>'+l.date+'</td><td>'+l.item+'</td><td>'+l.store+'</td><td>'+l.type+'</td><td>'+l.ref+'</td><td>'+(l["in"]||"—")+'</td><td>'+(l.out||"—")+'</td><td>'+l.bal+'</td></tr>').join("")+'</table></div>';
+}
+function filterLedger(q){ document.querySelectorAll("#ledgerTable tr").forEach((r,i)=>{ if(!i)return; r.style.display=r.innerText.toLowerCase().includes(q.toLowerCase())?"":"none"; }); }
+function reports(){
+  const tabs=["Stock position","Department consumption","Item ledger","Pending approvals"];
+  return head("Reports & registers","Downloadable CSV and print-ready PDF, generated in the browser.")+
+  '<div class="card"><div class="tabs">'+tabs.map((t,i)=>'<button class="tab '+(i===0?"active":"")+'" onclick="toast(\'Report tab: '+t+'\')">'+t+'</button>').join("")+'</div>'+
+  '<div class="toolbar"><button class="btn sm" onclick="toast(\'PDF generated (demo)\')">Download PDF</button><button class="btn ghost sm" onclick="toast(\'CSV generated (demo)\')">Download CSV</button></div>'+
+  '<table><tr><th>Item</th><th>Unit</th><th>Reorder</th><th>Total stock</th><th>Unit price</th><th>Value</th><th>Status</th></tr>'+
+  ITEMS.slice(0,6).map(x=>'<tr><td>'+x[0]+'</td><td>'+x[3]+'</td><td>'+x[4]+'</td><td>'+x[5]+'</td><td>'+x[6]+'</td><td>₹'+(x[5]*parseInt(x[6].replace(/\D/g,""))).toLocaleString("en-IN")+'</td><td><span class="pill '+(x[7]==="low"?"rejected":"approved")+'">'+(x[7]==="low"?"Reorder":"OK")+'</span></td></tr>').join("")+'</table></div>';
+}
+function audit(){
+  return head("Audit trail","Actor, action, entity, IP and timestamp for every sensitive action.")+
+  '<div class="card"><table><tr><th>Actor</th><th>Action</th><th>Entity</th><th>When</th><th>IP</th></tr>'+
+  state.audit.map(a=>'<tr><td>'+a.who+'</td><td>'+a.action+'</td><td>'+a.entity+'</td><td>'+a.when+'</td><td>'+a.ip+'</td></tr>').join("")+'</table>'+
+  '<p class="note" style="margin-top:12px">Auditor role is read-only. Ledger and audit rows have no edit or delete path.</p></div>';
+}
+function pilot(){
+  return head("Pilot & Impact","How PressStock maps to NESFIC-D-39 and what happens after selection.")+
+  '<div class="grid2">'+
+  '<div class="card"><h3>The problem</h3><p class="muted">Separate paper registers, balances rebuilt by hand, paper-based approvals, invisible in-transit stock, late low-stock detection and manual audit.</p>'+
+  '<h3 style="margin-top:14px">The solution</h3><p class="muted">One item-wise ledger per item/store, role-controlled receipt → indent → approval → issue → transfer, low-stock watchlist, reports and a searchable audit trail.</p></div>'+
+  '<div class="card"><h3>Pilot plan (next stage)</h3>'+
+  '<div class="stage"><b>Weeks 1–2</b> — DPS nominations, workflow map, item master, opening balances</div>'+
+  '<div class="stage"><b>Weeks 3–4</b> — hardening, security review, training material</div>'+
+  '<div class="stage"><b>Weeks 5–6</b> — UAT and role-based training</div>'+
+  '<div class="stage"><b>Weeks 7–10</b> — parallel run in two stores and the Press</div>'+
+  '<div class="stage"><b>Weeks 11–12</b> — measure, independent review, go/no-go</div></div></div>'+
+  '<div class="card" style="margin-top:14px"><h3>Success measures</h3><p class="muted">≥98% stock accuracy, 100% of pilot movements recorded, zero unapproved issues, ≥50% faster issue/reporting, ≥4/5 user rating. Targets are proposed, not achieved.</p></div>';
+}
+function go(v){ state.view=v; render(); window.scrollTo(0,0); }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-view]"); if(b){ go(b.dataset.view); } });
+
+buildRoleCards();
+</script>
+</body>
+</html>

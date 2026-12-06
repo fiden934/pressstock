@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# Cloudflare / Wrangler local state
+.wrangler/
+.dev.vars
+.env
+.env.*
+wrangler.local.jsonc
+wrangler.local.json
+wrangler.toml.bak
+
+# logs and temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# private material (never publish)
+private/
+secrets/
+proof/screens/17-team-final.png
